@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Student Notes: Canva & AI Basics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Amber and Slate -->
+    <!-- Application Structure Plan: The application is designed as a simple, single-column layout of interactive "flashcards." Each card represents a key topic from the notes (e.g., "Adding Text," "What is an LLM?"). Initially, only the title is prominent. When a student clicks a card, it expands to reveal the detailed information. This structure was chosen to promote active learning and curiosity. Instead of passively reading a document, students are encouraged to click and explore each concept individually, which can improve focus and retention for a Grade 7 audience. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Steps for adding text in Canva. -> Goal: Inform/Organize. -> Viz/Presentation: An interactive card with an icon (HTML/Unicode). -> Interaction: On-click, the card expands to show a step-by-step list. -> Justification: Breaks a process down into a single, manageable chunk. The click interaction is more engaging than a static list. -> Library/Method: HTML/CSS/Vanilla JS.
+        - Report Info: Steps for adding images in Canva. -> Goal: Inform/Organize. -> Viz/Presentation: An interactive card with an icon (HTML/Unicode). -> Interaction: On-click, the card expands to show details. -> Justification: Similar to the text card, it isolates a key skill for focused review. -> Library/Method: HTML/CSS/Vanilla JS.
+        - Report Info: Explanation of LLMs. -> Goal: Inform/Highlight. -> Viz/Presentation: A distinctly styled interactive card with a 'robot' icon. -> Interaction: On-click, the card expands. -> Justification: Separating the AI concept into its own card gives it special emphasis and makes it less intimidating. The icon adds a friendly visual cue. -> Library/Method: HTML/CSS/Vanilla JS.
+        - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .note-card {
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .note-card.active .card-content {
+            max-height: 500px; /* Adjust as needed */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .note-card.active {
+            background-color: #fffbeb; /* amber-50 */
+        }
+        .card-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .note-card.active .card-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+</head>
+<body class="bg-slate-100">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-2xl">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-amber-700">My Study Notes</h1>
+            <p class="text-lg text-slate-600 mt-2">Canva and AI Basics</p>
+        </header>
+
+        <div class="space-y-4">
+            <!-- Part 1 Title -->
+            <div class="pt-4">
+                <h2 class="text-2xl font-bold text-slate-700">Part 1: Making Your Poster with Canva</h2>
+                <p class="text-slate-500 mt-1">Click on each topic below to review the steps!</p>
+            </div>
+
+            <!-- Card: Adding Words -->
+            <div class="note-card bg-white rounded-lg shadow-md overflow-hidden border border-slate-200" onclick="toggleCard(this)">
+                <div class="p-4 flex justify-between items-center">
+                    <div class="flex items-center">
+                        <span class="text-2xl mr-4 text-amber-600">✍️</span>
+                        <h3 class="text-lg font-semibold text-slate-800">Adding Words (Text)</h3>
+                    </div>
+                    <span class="card-icon text-2xl text-slate-400">▼</span>
+                </div>
+                <div class="card-content px-4">
+                    <ul class="list-decimal list-inside text-slate-700 space-y-2 pl-2">
+                        <li>Find and click the <strong>"Text"</strong> tool on the side menu.</li>
+                        <li>Choose <strong>"Add a text box"</strong> to make a new text area appear.</li>
+                        <li>Type your message inside the new box.</li>
+                        <li>To make your text bigger or smaller, click and drag the small circles on the corners.</li>
+                        <li>To move your text, just click on the box and drag it to a new spot.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Card: Adding Pictures -->
+            <div class="note-card bg-white rounded-lg shadow-md overflow-hidden border border-slate-200" onclick="toggleCard(this)">
+                <div class="p-4 flex justify-between items-center">
+                    <div class="flex items-center">
+                        <span class="text-2xl mr-4 text-amber-600">🖼️</span>
+                        <h3 class="text-lg font-semibold text-slate-800">Adding Pictures (Images)</h3>
+                    </div>
+                    <span class="card-icon text-2xl text-slate-400">▼</span>
+                </div>
+                <div class="card-content px-4">
+                    <ul class="list-decimal list-inside text-slate-700 space-y-2 pl-2">
+                        <li>Find and click the <strong>"Uploads"</strong> tool to add a picture.</li>
+                        <li>Once your picture is on the screen, you can click and drag it to move it.</li>
+                        <li>To resize your picture, click and drag the circles on the corners.</li>
+                        <li class="font-semibold text-amber-800">Remember: Always drag from the corners to avoid stretching your image!</li>
+                    </ul>
+                </div>
+            </div>
+
+             <!-- Card: Putting it all together -->
+            <div class="note-card bg-white rounded-lg shadow-md overflow-hidden border border-slate-200" onclick="toggleCard(this)">
+                <div class="p-4 flex justify-between items-center">
+                    <div class="flex items-center">
+                        <span class="text-2xl mr-4 text-amber-600">🎨</span>
+                        <h3 class="text-lg font-semibold text-slate-800">Putting It All Together</h3>
+                    </div>
+                    <span class="card-icon text-2xl text-slate-400">▼</span>
+                </div>
+                <div class="card-content px-4">
+                     <p class="text-slate-700">You can place your text on top of your images to create cool effects. If your words are hard to read on the picture, try changing the text color to something that stands out more!</p>
+                </div>
+            </div>
+
+            <!-- Part 2 Title -->
+            <div class="pt-8">
+                <h2 class="text-2xl font-bold text-slate-700">Part 2: What is an LLM? (The AI Part)</h2>
+                 <p class="text-slate-500 mt-1">This might sound new, but it's easy to understand. Click to learn more!</p>
+            </div>
+
+            <!-- Card: What is an LLM? -->
+            <div class="note-card bg-white rounded-lg shadow-md overflow-hidden border border-slate-200" onclick="toggleCard(this)">
+                <div class="p-4 flex justify-between items-center">
+                    <div class="flex items-center">
+                        <span class="text-2xl mr-4 text-amber-600">🤖</span>
+                        <h3 class="text-lg font-semibold text-slate-800">What is a Large Language Model (LLM)?</h3>
+                    </div>
+                    <span class="card-icon text-2xl text-slate-400">▼</span>
+                </div>
+                <div class="card-content px-4">
+                    <p class="text-slate-700 mb-4">An LLM is a very smart computer program, like a chatbot that can understand and write text like a human.</p>
+                    <ul class="list-disc list-inside text-slate-700 space-y-2 pl-2">
+                        <li>It can answer questions, like "What is the capital of the Philippines?"</li>
+                        <li>It can be creative and help you brainstorm ideas, like writing a slogan for a school event.</li>
+                        <li class="font-semibold text-amber-800">Think of it as a helpful tool. It gives you ideas, but your own creativity is what makes your work amazing!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleCard(cardElement) {
+            cardElement.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
